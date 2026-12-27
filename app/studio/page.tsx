@@ -1,5 +1,5 @@
 import { PageHero, ClosingNote } from "../shared";
-import { TeamSection } from "../sections";
+import { StudioIllustration } from "../studio-illustration";
 import { TransitionLink } from "../transitions";
 import { pageMetadata } from "../meta";
 export const metadata = pageMetadata(
@@ -15,7 +15,7 @@ export default function StudioPage() {
         title="Independent minds. Shared ambition."
         text="We’re a team of four bringing different perspectives to one table. Designers, developers, and storytellers working together around the same brief."
       />
-      <TeamSection />
+      <section className="studio-editorial-feature wrap"><div><span className="editorial-label">THE PEOPLE BEHIND THE WORK</span><strong>04</strong><h2>Different perspectives.<br/>A shared point of view.</h2><p>A direct connection to a small team that thinks, makes, and solves things together.</p></div><div className="studio-editorial-art"><StudioIllustration/><span>IDEAS BECOME SOMETHING REAL.</span></div></section>
       <section className="editorial-split wrap">
         <h2>
           Small by design.

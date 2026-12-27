@@ -2,7 +2,7 @@
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://nonstandard.online";
 export const siteDescription =
-  "NST — Non Standard Team. An independent creative agency for website development, branding, UI/UX, motion videos, copy, and technical writing. Projects from $2,000.";
+  "NST — Non Standard Team. An independent creative agency for website development, branding, UI/UX, motion videos, copy, and technical writing. Holiday landing pages with a contact form and map from $200. Custom projects from $2,000.";
 export const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -16,7 +16,7 @@ export const organization = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Creative and development services",
-    itemListElement: [
+    itemListElement: [{ "@type": "Offer", name: "Holiday landing page", itemOffered: { "@type": "Service", name: "Single landing page with contact form and map integration" }, priceSpecification: { "@type": "PriceSpecification", minPrice: 200, priceCurrency: "USD" } }, ...[
       "Website development",
       "Branding & identity",
       "UI / UX design",
@@ -30,6 +30,6 @@ export const organization = {
         minPrice: 2000,
         priceCurrency: "USD",
       },
-    })),
+    }))],
   },
 };

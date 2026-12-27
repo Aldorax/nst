@@ -1,0 +1,9 @@
+export function StudioIllustration() {
+  return <svg className="studio-illustration" viewBox="0 0 420 290" role="img" aria-label="An illustrated landing page connecting a message, a location, and a bright idea">
+    <path className="creative-route" pathLength="1" d="M38 227C-9 98 146 87 173 172S376 288 383 121C388 17 256 10 286 82" fill="none" stroke="currentColor" strokeWidth="1.3" strokeDasharray="1"/>
+    <g className="illustration-browser"><rect x="84" y="66" width="248" height="168" rx="11" fill="var(--background)" stroke="currentColor" strokeWidth="1.5"/><path d="M84 93H332" stroke="currentColor"/><circle cx="99" cy="80" r="2.5" fill="var(--electric)"/><circle cx="109" cy="80" r="2.5" fill="currentColor"/><circle cx="119" cy="80" r="2.5" fill="currentColor"/><path d="M105 119H207M105 130H174M105 150H184M105 159H169" stroke="currentColor" strokeWidth="4"/><rect x="105" y="184" width="73" height="21" rx="11" fill="var(--electric)"/><rect x="219" y="112" width="92" height="97" rx="45" fill="#c3f85c"/><path d="M246 178L265 140L284 178M251 167H279" stroke="#171717" strokeWidth="3" fill="none"/></g>
+    <g className="illustration-pin"><path d="M338 44C338 28 350 17 365 17S392 28 392 44C392 63 365 82 365 82S338 63 338 44Z" fill="var(--electric)" stroke="currentColor" strokeWidth="1.5"/><circle cx="365" cy="43" r="9" fill="var(--background)" stroke="currentColor" strokeWidth="1.5"/></g>
+    <g className="illustration-message"><rect x="12" y="187" width="96" height="66" rx="8" fill="#c3f85c" stroke="currentColor" strokeWidth="1.5"/><path d="M26 206L60 228L94 206M26 237L45 221M94 237L75 221" fill="none" stroke="#171717" strokeWidth="1.5"/></g>
+    <circle cx="303" cy="263" r="9" fill="var(--electric)"/><path d="M38 43V62M29 52H48" stroke="currentColor" strokeWidth="2"/>
+  </svg>;
+}

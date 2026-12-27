@@ -4,12 +4,12 @@ import { SiteHeader } from "./navigation";
 import { SiteFooter } from "./shared";
 import { StudioIntro } from "./intro";
 import { PageTransition, PageEntrance } from "./transitions";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl, siteDescription } from "./site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./editorial.css";
 const display = localFont({
   src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
   variable: "--font-display",
@@ -65,18 +65,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
       <body>
         <Script
           id="nst-theme-init"
           strategy="beforeInteractive"
-        >{`try{var theme=localStorage.getItem('nst-theme');document.documentElement.dataset.theme=theme==='light'?'light':'dark';}catch(e){}`}</Script>
+        >{`try{var theme=localStorage.getItem('nst-theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light';}catch(e){}`}</Script>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
         <StudioIntro />
+        <div className="site-frame">
         <Suspense fallback={<div className="header-placeholder" />}>
           <SiteHeader />
         </Suspense>
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageEntrance>{children}</PageEntrance>
         </Suspense>
         <SiteFooter />
+        </div>
         <Suspense fallback={null}>
           <PageTransition />
         </Suspense>

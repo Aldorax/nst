@@ -1,3 +1,4 @@
+import { HolidayOffer } from "../editorial-home";
 import { PageHero, ClosingNote } from "../shared";
 import { PricingSelector } from "../pricing";
 import { services } from "../content";
@@ -5,7 +6,7 @@ import { TransitionLink } from "../transitions";
 import { pageMetadata } from "../meta";
 export const metadata = pageMetadata(
   "Pricing",
-  "NST services start at $2,000. Startup engagements are capped at $50,000; funded companies have no fixed upper budget limit.",
+  "Holiday landing pages with a contact form and map from $200. Custom NST services start at $2,000. Startup engagements are capped at $50,000; funded companies have no fixed upper budget limit.",
   "/pricing",
 );
 export default function PricingPage() {
@@ -14,8 +15,9 @@ export default function PricingPage() {
       <PageHero
         label="CLEAR SCOPE. CLEAR INVESTMENT."
         title="Ambitious work. Sensible scope."
-        text="Every service starts at $2,000. The brief, deliverables, and complexity set the investment. We agree the scope and quote before the work begins."
+        text="Our holiday landing-page package starts at $200. Custom service engagements start at $2,000. The brief, deliverables, and complexity set the investment. We agree the scope and quote before the work begins."
       />
+      <HolidayOffer />
       <section className="pricing-page-grid wrap">
         <div>
           <span className="eyebrow">YOUR COMPANY STAGE</span>

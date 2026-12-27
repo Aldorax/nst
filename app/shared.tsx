@@ -3,40 +3,11 @@ import { TransitionLink } from "./transitions";
 import { ContactButton } from "./ui";
 import { ReplayIntro } from "./intro";
 export function SiteFooter() {
-  return (
-    <footer className="global-footer wrap">
-      <div className="footer-heading">
-        <TransitionLink href="/" className="wordmark" aria-label="NST home">
-          <BrandLogo />
-        </TransitionLink>
-        <p>
-          Independent minds.
-          <br />
-          Shared ambition.
-        </p>
-      </div>
-      <div className="footer-grid">
-        <div>
-          <span className="small-code">START A CONVERSATION</span>
-          <a href="mailto:legadax@outlook.com">legadax@outlook.com ↗</a>
-        </div>
-        <nav aria-label="Footer navigation">
-          {["work", "services", "studio", "process", "pricing", "contact"].map(
-            (item) => (
-              <TransitionLink key={item} href={`/${item}`}>
-                {item}
-              </TransitionLink>
-            ),
-          )}
-        </nav>
-      </div>
-      <div className="footer-base">
-        <span>© 2026 NST — Non Standard Team</span>
-        <ReplayIntro />
-        <a href="#main">Back to top ↑</a>
-      </div>
-    </footer>
-  );
+  return <footer className="editorial-footer">
+    <div className="editorial-footer-top"><div><TransitionLink href="/" className="wordmark" aria-label="NST home"><BrandLogo/></TransitionLink><p>NON STANDARD TEAM.<br/>DESIGNED WITH INTENT. BUILT WITH CARE.</p></div><nav aria-label="Footer navigation">{["work","services","studio","process","pricing","contact"].map(item=><TransitionLink href={`/${item}`} key={item}>{item}</TransitionLink>)}</nav><TransitionLink className="editorial-button is-outline" href="/contact">Start a conversation</TransitionLink></div>
+    <div className="editorial-footer-details"><a href="mailto:legadax@outlook.com">legadax@outlook.com</a><span>ONLINE STUDIO / WORLDWIDE</span><a href="#main">Back to top</a></div>
+    <div className="editorial-footer-word" aria-hidden="true">NON STANDARD.</div><div className="editorial-footer-base"><span>© 2026 NST — Non Standard Team</span><ReplayIntro/></div>
+  </footer>;
 }
 export function PageHero({
   label,

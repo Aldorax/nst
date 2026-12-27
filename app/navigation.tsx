@@ -173,10 +173,12 @@ function MobileMenu() {
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="header-shell">
+    <header className="header-shell editorial-header">
+      <TransitionLink className="holiday-announcement" href="/#holiday">HOLIDAY SALE <span>Landing page + contact form + map</span> <strong>FROM $200</strong></TransitionLink>
       <div className="site-header wrap">
         <TransitionLink className="wordmark" href="/" aria-label="NST home">
           <BrandLogo />
+          <span className="header-brand-note">CREATIVE SOLUTIONS.<br />NON STANDARD THINKING.</span>
         </TransitionLink>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -192,6 +194,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
+          <span className="header-worldwide">INDEPENDENT STUDIO<br />WORKING WORLDWIDE</span>
           <ThemeToggle />
           <ContactButton className="header-contact">Let’s talk</ContactButton>
           <MobileMenu />

@@ -1,34 +1,7 @@
 import { PageHero } from "../shared";
-import { EnquiryFlow } from "./form";
+import { QuickEnquiry } from "../quick-enquiry";
 import { pageMetadata } from "../meta";
-import { Suspense } from "react";
-export const metadata = pageMetadata(
-  "Contact",
-  "Tell NST about your project across branding, development, UI/UX, motion, copy, and technical writing.",
-  "/contact",
-);
+export const metadata = pageMetadata("Contact", "Start a project with NST. Holiday landing pages with contact form and map from $200, plus branding, development, UI/UX, motion, and writing.", "/contact");
 export default function ContactPage() {
-  return (
-    <main id="main" className="inner-page contact-page">
-      <PageHero
-        label="LET’S MAKE SOMETHING WORTH REMEMBERING"
-        title="Your ambition. Our next conversation."
-        text="A few details are all we need to start understanding your project. Choose the disciplines, share the brief, and prepare an email to the team."
-      />
-      <Suspense
-        fallback={
-          <div className="wrap contact-loading" role="status">
-            Preparing your enquiry form…
-          </div>
-        }
-      >
-        <EnquiryFlow />
-      </Suspense>
-      <section className="contact-direct wrap">
-        <span className="eyebrow">PREFER A SIMPLE EMAIL?</span>
-        <a href="mailto:legadax@outlook.com">legadax@outlook.com ↗</a>
-        <p>Tell us what you’re building and where you need a hand.</p>
-      </section>
-    </main>
-  );
+ return <main id="main" className="inner-page editorial-contact-page"><PageHero label="LET’S MAKE SOMETHING WORTH SEEING" title="Good things start with a conversation." text="Tell us what you have in mind. A holiday landing page or something bigger—we’ll work out the right scope together."/><section className="editorial-contact wrap"><div><span className="editorial-label">A DIRECT LINE TO THE TEAM</span><a href="mailto:legadax@outlook.com" className="editorial-contact-email">legadax@outlook.com</a><p>Four independent minds.<br/>One connected creative team.</p><span className="contact-location">ONLINE STUDIO / WORKING WORLDWIDE</span></div><QuickEnquiry/></section></main>;
 }
