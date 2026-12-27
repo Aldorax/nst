@@ -10,6 +10,14 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
+import "./creative-direction.css";
+const italic = localFont({
+  src: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+  variable: "--font-italic",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+});
 const display = localFont({
   src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
   variable: "--font-display",
@@ -64,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${italic.variable}`}
       data-theme="light"
       suppressHydrationWarning
     >
@@ -78,13 +86,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <StudioIntro />
         <div className="site-frame">
-        <Suspense fallback={<div className="header-placeholder" />}>
-          <SiteHeader />
-        </Suspense>
-        <Suspense fallback={children}>
-          <PageEntrance>{children}</PageEntrance>
-        </Suspense>
-        <SiteFooter />
+          <Suspense fallback={<div className="header-placeholder" />}>
+            <SiteHeader />
+          </Suspense>
+          <Suspense fallback={children}>
+            <PageEntrance>{children}</PageEntrance>
+          </Suspense>
+          <SiteFooter />
         </div>
         <Suspense fallback={null}>
           <PageTransition />

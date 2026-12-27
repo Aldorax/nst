@@ -1,7 +1,7 @@
 import { services } from "../content";
 import { PageHero, ClosingNote } from "../shared";
 import { TransitionLink } from "../transitions";
-import { PortfolioScene } from "../portfolio";
+import { DisciplineImage } from "../studio-marks";
 import { pageMetadata } from "../meta";
 export const metadata = pageMetadata(
   "Services",
@@ -40,7 +40,7 @@ export default function ServicesPage() {
               className="service-directory-art"
               aria-label={`Explore ${service.name}`}
             >
-              <PortfolioScene project={service.visual} />
+              <DisciplineImage slug={service.slug} />
             </TransitionLink>
           </article>
         ))}

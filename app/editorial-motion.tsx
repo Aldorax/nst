@@ -1,24 +1,161 @@
 "use client";
+
 import { useEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-export function EditorialMotion({children}:{children:ReactNode}) {
-  const scope=useRef<HTMLDivElement>(null);
-  useEffect(()=>{
+
+export function EditorialMotion({ children }: { children: ReactNode }) {
+  const scope = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = scope.current;
+    if (!root) return;
     gsap.registerPlugin(ScrollTrigger);
-    const context=gsap.context(()=>{
-      const mm=gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)",()=>{
-        gsap.from(".editorial-hero h1",{y:45,opacity:0,duration:1.15,ease:"power3.out",clearProps:"transform,opacity"});
-        gsap.utils.toArray<HTMLElement>(".hero-editorial-image > div").forEach((el,i)=>gsap.fromTo(el,{y:0},{y:i?-28:-12,ease:"none",scrollTrigger:{trigger:scope.current?.querySelector(".editorial-hero"),start:"top top",end:"bottom top",scrub:1}}));
-        gsap.fromTo(".creative-route",{strokeDashoffset:1},{strokeDashoffset:0,duration:2,ease:"power2.inOut",scrollTrigger:{trigger:scope.current?.querySelector(".studio-illustration"),start:"top 85%"}});
-        gsap.fromTo(".illustration-pin",{y:8,rotation:-8,transformOrigin:"center center"},{y:-8,rotation:5,ease:"none",scrollTrigger:{trigger:scope.current?.querySelector(".studio-illustration"),start:"top bottom",end:"bottom top",scrub:1}});
-        gsap.utils.toArray<HTMLElement>(".editorial-project-art img").forEach(el=>gsap.fromTo(el,{scale:1.06},{scale:1,ease:"none",scrollTrigger:{trigger:el.parentElement,start:"top bottom",end:"bottom center",scrub:1}}));
-        gsap.fromTo(".editorial-intro h2 > span",{opacity:.35},{opacity:1,ease:"none",scrollTrigger:{trigger:scope.current?.querySelector(".editorial-intro"),start:"top 65%",end:"bottom 65%",scrub:1}});
+    const media = gsap.matchMedia(root);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      // Measure each stationary frame rather than its moving contents.
+      const scroll = (
+        selector: string,
+        start = "top bottom",
+        end = "bottom top",
+      ) => ({
+        trigger: root.querySelector(selector),
+        start,
+        end,
+        scrub: 0.45,
       });
-      return ()=>mm.revert();
-    },scope);
-    return ()=>context.revert();
-  },[]);
+
+      gsap.to(".kinetic-images", {
+        yPercent: 12,
+        scale: 1.06,
+        ease: "none",
+        scrollTrigger: scroll(".kinetic-hero", "top top"),
+      });
+
+      for (const frame of [".story-image", ".proof-image"]) {
+        gsap.fromTo(
+          frame + " img",
+          { yPercent: -5, scale: 1.13 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: scroll(frame),
+          },
+        );
+      }
+      gsap.fromTo(
+        ".story-image",
+        { clipPath: "inset(7% 8% 7% 8% round 35%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 0%)",
+          ease: "power1.out",
+          scrollTrigger: scroll(".story-figure", "top 93%", "center 56%"),
+        },
+      );
+      gsap.fromTo(
+        ".orbit-sketch",
+        { rotation: -45 },
+        {
+          rotation: 100,
+          ease: "none",
+          scrollTrigger: scroll(".story-figure"),
+        },
+      );
+      gsap.fromTo(
+        ".orbit-sketch ellipse",
+        { strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          stagger: 0.017,
+          ease: "none",
+          scrollTrigger: scroll(".story-figure", "top 84%", "center 45%"),
+        },
+      );
+
+      gsap.utils
+        .toArray<HTMLImageElement>(".editorial-project-art img")
+        .forEach((art) => {
+          gsap.fromTo(
+            art,
+            { scale: 1.08 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: art.parentElement,
+                start: "top bottom",
+                end: "center center",
+                scrub: 0.4,
+              },
+            },
+          );
+        });
+
+      gsap.fromTo(
+        ".editorial-lab",
+        {
+          clipPath: "inset(0% 4% round 32px)",
+          backgroundColor: "#263b38",
+        },
+        {
+          clipPath: "inset(0% 0% round 0px)",
+          backgroundColor: "#11120f",
+          ease: "power1.out",
+          scrollTrigger: scroll(".editorial-lab", "top bottom", "top 30%"),
+        },
+      );
+
+      gsap
+        .timeline({
+          defaults: { ease: "power1.out" },
+          scrollTrigger: scroll(
+            ".holiday-grid .studio-illustration",
+            "top 95%",
+            "center 44%",
+          ),
+        })
+        .fromTo(
+          ".creative-route",
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 1 },
+          0,
+        )
+        .from(
+          ".illustration-message",
+          {
+            x: -16,
+            y: 35,
+            rotation: -22,
+            transformOrigin: "center",
+            duration: 0.7,
+          },
+          0,
+        )
+        .from(
+          ".illustration-pin",
+          {
+            y: -38,
+            rotation: 12,
+            transformOrigin: "center bottom",
+            duration: 0.55,
+          },
+          0.45,
+        );
+
+      gsap.fromTo(
+        ".proof-pencil path",
+        { strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          ease: "none",
+          scrollTrigger: scroll(".proof-image", "top 78%", "center 46%"),
+        },
+      );
+
+      const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+      observer.observe(root);
+      return () => observer.disconnect();
+    });
+    return () => media.revert();
+  }, []);
   return <div ref={scope}>{children}</div>;
 }

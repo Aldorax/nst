@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { services } from "../../content";
 import { PageHero, ClosingNote } from "../../shared";
 import { PortfolioScene } from "../../portfolio";
+import { DisciplineImage } from "../../studio-marks";
 import { TransitionLink } from "../../transitions";
 import { pageMetadata } from "../../meta";
 export function generateStaticParams() {
@@ -33,7 +34,11 @@ async function ServiceContent({
         text={item.intro}
       />
       <div className="case-art wrap">
-        <PortfolioScene project={item.visual} />
+        {item.slug === "motion" ? (
+          <DisciplineImage slug={item.slug} />
+        ) : (
+          <PortfolioScene project={item.visual} />
+        )}
       </div>
       <section className="editorial-split wrap">
         <div>
@@ -116,9 +121,7 @@ async function ServiceContent({
             <br />
             in action.
           </h2>
-          <p>
-            Explore selected websites, interfaces, and visual studies.
-          </p>
+          <p>Explore selected websites, interfaces, and visual studies.</p>
         </div>
         <TransitionLink href="/work" className="pill-button">
           Browse the work ↗

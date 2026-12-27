@@ -1,5 +1,6 @@
 import { PageHero, ClosingNote } from "../shared";
-import { StudioIllustration } from "../studio-illustration";
+import Image from "next/image";
+import { OrbitSketch } from "../studio-marks";
 import { TransitionLink } from "../transitions";
 import { pageMetadata } from "../meta";
 export const metadata = pageMetadata(
@@ -15,7 +16,30 @@ export default function StudioPage() {
         title="Independent minds. Shared ambition."
         text="We’re a team of four bringing different perspectives to one table. Designers, developers, and storytellers working together around the same brief."
       />
-      <section className="studio-editorial-feature wrap"><div><span className="editorial-label">THE PEOPLE BEHIND THE WORK</span><strong>04</strong><h2>Different perspectives.<br/>A shared point of view.</h2><p>A direct connection to a small team that thinks, makes, and solves things together.</p></div><div className="studio-editorial-art"><StudioIllustration/><span>IDEAS BECOME SOMETHING REAL.</span></div></section>
+      <section className="studio-editorial-feature wrap">
+        <div>
+          <span className="editorial-label">The people behind the work</span>
+          <strong>04</strong>
+          <h2>
+            Four collaborators.
+            <br />
+            One shared brief.
+          </h2>
+          <p>
+            Work directly with the people who shape the identity, build the
+            site, direct the motion and write the copy.
+          </p>
+        </div>
+        <div className="studio-editorial-art">
+          <Image
+            src="/images/proofs.webp"
+            fill
+            sizes="(max-width: 650px) 90vw, 45vw"
+            alt="Photographic contact sheets and printed layouts"
+          />
+          <OrbitSketch />
+        </div>
+      </section>
       <section className="editorial-split wrap">
         <h2>
           Small by design.

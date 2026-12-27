@@ -75,12 +75,19 @@ export function PageEntrance({ children }: { children: ReactNode }) {
   const path = usePathname();
   const node = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (path === "/" || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     const context = gsap.context(() => {
       gsap.fromTo(
         node.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: 0.1 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          ease: "power3.out",
+          clearProps: "opacity,transform",
+        },
       );
     }, node);
     return () => {

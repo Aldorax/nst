@@ -97,9 +97,13 @@ export function StudioIntro() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try {
       if (sessionStorage.getItem("nst-intro-seen")) return;
-      sessionStorage.setItem("nst-intro-seen", "1");
     } catch {}
-    const timer = window.setTimeout(() => setVisible(true), 0);
+    const timer = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem("nst-intro-seen", "1");
+      } catch {}
+      setVisible(true);
+    }, 0);
     return () => clearTimeout(timer);
   }, []);
   useEffect(() => {
@@ -107,6 +111,7 @@ export function StudioIntro() {
     const ctx = gsap.context(() => {
       gsap
         .timeline({ onComplete: () => setVisible(false) })
+        .timeScale(1.65)
         .to(".intro-ascii", { opacity: 0, duration: 0.35 }, 0.65)
         .fromTo(
           ".intro-morph",
@@ -147,7 +152,7 @@ export function StudioIntro() {
           <AsciiForm />
         </div>
         <svg className="intro-morph" viewBox="0 0 200 200" aria-hidden="true">
-          <path d={radialPath(3, 12)} fill="white" />
+          <path d={radialPath(3, 12)} fill="currentColor" />
         </svg>
       </div>
       <div className="intro-footer">

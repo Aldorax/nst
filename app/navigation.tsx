@@ -173,12 +173,42 @@ function MobileMenu() {
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="header-shell editorial-header">
-      <TransitionLink className="holiday-announcement" href="/#holiday">HOLIDAY SALE <span>Landing page + contact form + map</span> <strong>FROM $200</strong></TransitionLink>
+    <header
+      className="header-shell editorial-header"
+      data-home={pathname === "/"}
+    >
+      <TransitionLink className="holiday-announcement" href="/#holiday">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <path d="M4 12V21H20V12M2 8H22V12H2ZM12 8V21M12 8C12-1 3 2 6 6Q7 8 12 8C12-1 21 2 18 6Q17 8 12 8Z" />
+        </svg>
+        <strong>Holiday sale</strong>
+        <span>
+          Landing page<span> with a contact form &amp; map</span> from{" "}
+          <b>$200</b>
+        </span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          aria-hidden="true"
+        >
+          <path d="M3 13 13 3M4 3H13V12" />
+        </svg>
+      </TransitionLink>
       <div className="site-header wrap">
         <TransitionLink className="wordmark" href="/" aria-label="NST home">
           <BrandLogo />
-          <span className="header-brand-note">CREATIVE SOLUTIONS.<br />NON STANDARD THINKING.</span>
         </TransitionLink>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -194,7 +224,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <span className="header-worldwide">INDEPENDENT STUDIO<br />WORKING WORLDWIDE</span>
           <ThemeToggle />
           <ContactButton className="header-contact">Let’s talk</ContactButton>
           <MobileMenu />
