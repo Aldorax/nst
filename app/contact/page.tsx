@@ -46,7 +46,7 @@ export default function ContactPage() {
     <main id="main" className="inner-page editorial-contact-page">
       <PageHero
         label="Contact NST"
-        title="Let’s work together."
+        title="Let’s talk"
         text="Tell us what you’re making, who it’s for and when you’d like to launch."
       />
       <section className="editorial-contact wrap">

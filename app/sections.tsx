@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { radialPath } from "./forms";
 import { ContactButton } from "./ui";
 import { PricingSelector } from "./pricing";
@@ -121,19 +122,10 @@ export function TimelineSection() {
       id="process"
       aria-labelledby="timeline-title"
     >
-      <div className="section-top">
-        <span className="eyebrow">04 / A CLEAR PATH TO LAUNCH</span>
-        <span className="small-code muted">YOU’RE PART OF THE PROCESS.</span>
-      </div>
       <div className="section-heading">
-        <h2 id="timeline-title" aria-label="A clear path to launch.">
-          A clear path
-          <br />
-          to <em>launch.</em>
-        </h2>
+        <h2 id="timeline-title">Project timeline</h2>
         <p>
-          Clear milestones.
-          <br />A shared vision from day one.
+          Five phases over eight weeks for a typical brand and website project.
         </p>
       </div>
       <div className="process-layout">
@@ -143,7 +135,7 @@ export function TimelineSection() {
             <i />
             <i />
             <i />
-            <b>n</b>
+            <Image src="/icon.svg" width={94} height={94} alt="" unoptimized />
           </div>
           <span className="small-code">A SHARED DIRECTION. EVERY STEP.</span>
         </div>

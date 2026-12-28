@@ -27,7 +27,7 @@ export default function Image() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <svg width="64" height="64" viewBox="0 0 64 64">
-              <rect width="64" height="64" rx="12" fill="#c3f85c" />
+              <rect width="64" height="64" rx="12" fill="#fff" />
               <path
                 d="M15 45V20h9v4c3-4 5-5 10-5 9 0 15 5 15 15v11H39V33c0-4-2-6-6-6-5 0-8 3-8 7v11Z"
                 fill="#141413"
@@ -37,7 +37,7 @@ export default function Image() {
               nst
             </span>
           </div>
-          <span style={{ fontSize: 15, color: "#b1b79f", letterSpacing: 2 }}>
+          <span style={{ fontSize: 15, color: "#c2c2c2", letterSpacing: 2 }}>
             NON STANDARD TEAM
           </span>
         </div>
@@ -51,7 +51,7 @@ export default function Image() {
           }}
         >
           <span>Anything</span>
-          <span style={{ color: "#c3f85c" }}>but ordinary.</span>
+          <span style={{ color: "#fff" }}>but ordinary.</span>
         </div>
         <div
           style={{
@@ -60,11 +60,11 @@ export default function Image() {
             borderTop: "1px solid #3d4430",
             paddingTop: 22,
             fontSize: 17,
-            color: "#a5ad93",
+            color: "#c2c2c2",
           }}
         >
           <span>BRANDING · WEBSITES · UI/UX · MOTION · WORDS</span>
-          <span style={{ color: "#c3f85c" }}>FROM $2,000 ↗</span>
+          <span style={{ color: "#fff" }}>CUSTOM PROJECTS FROM $2,000 ↗</span>
         </div>
       </div>
     ),

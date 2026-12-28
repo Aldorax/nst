@@ -1,154 +1,79 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowIcon } from "./icons";
-import { directions, DisciplineMark, WireGlobe } from "./studio-marks";
+import { TransitionLink } from "./transitions";
 
 export function CreativeHero() {
-  const root = useRef<HTMLElement>(null);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const current = directions[index];
-
-  useEffect(() => {
-    const section = root.current;
-    if (!section) return;
-    let intersects = true;
-    const sync = () => setVisible(intersects && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      intersects = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(section);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-
-  function select(next: number) {
-    setIndex(next);
-    setPaused(true);
-    window.dispatchEvent(
-      new CustomEvent("nst-specialty-select", {
-        detail: directions[next].slug,
-      }),
-    );
-  }
-
   return (
-    <section
-      ref={root}
-      className="kinetic-hero"
-      aria-label="Non Standard Team disciplines"
-      aria-roledescription="carousel"
-      data-paused={paused || !visible}
-      style={{ "--hero-tint": current.color } as CSSProperties}
-    >
-      <div className="kinetic-images" aria-hidden="true">
-        {directions.map(({ image }, i) => (
-          <div
-            className={`kinetic-frame frame-${image}`}
-            data-current={i === index}
-            key={image}
-          >
-            <Image
-              src={`/images/${image}.webp`}
-              alt=""
-              fill
-              unoptimized
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "low"}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="kinetic-layout wrap">
-        <div className="kinetic-copy">
-          <div className="kinetic-kicker">
-            <WireGlobe />
-            Independent creative studio
-          </div>
-          <h1 aria-label={`Non standard ${current.phrase}`}>
-            Non standard.
-            <span className="kinetic-word-window" aria-hidden="true">
-              <span className="kinetic-word" key={current.slug}>
-                {current.phrase}
-              </span>
-            </span>
+    <>
+      <section className="studio-landscape" aria-labelledby="studio-title">
+        <div className="landscape-art" aria-hidden="true">
+          <Image src="/images/meadow.webp" fill unoptimized preload alt="" />
+        </div>
+        <div className="landscape-heading">
+          <h1 id="studio-title" aria-label="NST — Non Standard Team">
+            NST<sup aria-hidden="true">™</sup>
           </h1>
-          <p>
-            We build brands, websites and digital products that feel
-            unmistakably yours.
-          </p>
-          <a className="editorial-button kinetic-cta" href="#selected-work">
-            Explore work <ArrowIcon direction="down" />
-          </a>
-        </div>
-        <div className="kinetic-base">
-          <div
-            className="kinetic-directions"
-            role="group"
-            aria-label="Choose a discipline"
-          >
-            {directions.map(({ name, slug }, i) => (
-              <button
-                key={slug}
-                onClick={() => select(i)}
-                aria-pressed={index === i}
-                aria-label={name}
-              >
-                <DisciplineMark slug={slug} />
-                <span>{name}</span>
-              </button>
-            ))}
+          <div className="landscape-intro">
+            <TransitionLink href="/contact" className="availability">
+              <span aria-hidden="true" />
+              Available for projects
+            </TransitionLink>
+            <p>
+              We’re an independent creative studio building brands, websites and
+              digital products.
+            </p>
           </div>
-          <div className="kinetic-controls">
-            <span className="scene-count" aria-hidden="true">
-              0{index + 1}
-              <span className="scene-meter">
-                <span
-                  key={index}
-                  onAnimationEnd={() =>
-                    setIndex((i) => (i + 1) % directions.length)
-                  }
-                />
-              </span>
-              <span>0{directions.length}</span>
+        </div>
+        <div className="landscape-links">
+          <a className="discover" href="#about">
+            <span>
+              <ArrowIcon direction="down" />
             </span>
-            <button
-              className="scene-pause"
-              onClick={() => setPaused(!paused)}
-              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d={
-                    paused
-                      ? "M4 2L14 8L4 14Z"
-                      : "M4 3h2.5v10H4zM9.5 3H12v10H9.5z"
-                  }
-                />
-              </svg>
-            </button>
-            <button
-              onClick={() => select((index + 1) % directions.length)}
-              aria-label="Next scene"
-            >
-              <ArrowIcon direction="right" />
-            </button>
-          </div>
+            Scroll to explore
+          </a>
+          <TransitionLink
+            className="spotlight"
+            href="/work/vaultx"
+            aria-label="View featured project VaultX"
+          >
+            <div className="spotlight-cover">
+              <Image
+                src="/work/vaultx.webp"
+                alt="VaultX mobile wallet"
+                fill
+                sizes="(max-width: 650px) 120px, 230px"
+                loading="eager"
+              />
+            </div>
+            <div className="spotlight-caption">
+              <div>
+                <span>Featured work</span>
+                <strong>VaultX</strong>
+              </div>
+              <ArrowIcon />
+            </div>
+          </TransitionLink>
         </div>
-      </div>
-    </section>
+      </section>
+      <a className="offer-ribbon" href="#holiday">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <path d="M4 12V21H20V12M2 8H22V12H2ZM12 8V21M12 8C12-1 3 2 6 6Q7 8 12 8C12-1 21 2 18 6Q17 8 12 8Z" />
+        </svg>
+        <strong>Holiday sale</strong>
+        <span>
+          Landing page<span> with a contact form &amp; map</span> from{" "}
+          <b>$200</b>
+        </span>
+        <ArrowIcon direction="down" />
+      </a>
+    </>
   );
 }

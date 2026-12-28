@@ -1,33 +1,16 @@
 "use client";
 
-import {
-  useEffect,
-  useState,
-  type KeyboardEvent,
-  type CSSProperties,
-} from "react";
+import { useState, type KeyboardEvent, type CSSProperties } from "react";
 import { services } from "./content";
 import { TransitionLink } from "./transitions";
 import { ArrowIcon } from "./icons";
-import { directions, DisciplineImage, DisciplineMark } from "./studio-marks";
+import { DisciplineMark } from "./studio-marks";
+import { PortfolioScene } from "./portfolio";
 
-const disciplines = directions.map(({ slug }) =>
-  services.find((item) => item.slug === slug)!,
-);
-
+const disciplines = services;
 export function SpecialtyExplorer() {
   const [active, setActive] = useState(0);
   const service = disciplines[active];
-
-  useEffect(() => {
-    const choose = (event: Event) => {
-      const slug = (event as CustomEvent<string>).detail;
-      const index = disciplines.findIndex((item) => item.slug === slug);
-      if (index !== -1) setActive(index);
-    };
-    window.addEventListener("nst-specialty-select", choose);
-    return () => window.removeEventListener("nst-specialty-select", choose);
-  }, []);
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index;
@@ -51,9 +34,7 @@ export function SpecialtyExplorer() {
       style={{ "--specialty-color": service.color } as CSSProperties}
     >
       <div className="editorial-section-heading">
-        <h2 id="specialties-title">
-          What we <em>do.</em>
-        </h2>
+        <h2 id="specialties-title">Our services</h2>
         <TransitionLink className="editorial-text-link" href="/services">
           All services <ArrowIcon />
         </TransitionLink>
@@ -102,7 +83,7 @@ export function SpecialtyExplorer() {
         </div>
         <div className="specialty-visual" aria-hidden="true">
           <div key={service.slug} className="specialty-visual-inner">
-            <DisciplineImage slug={service.slug} />
+            <PortfolioScene project={service.visual} />
           </div>
         </div>
       </div>

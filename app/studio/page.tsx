@@ -12,9 +12,9 @@ export default function StudioPage() {
   return (
     <main id="main" className="inner-page">
       <PageHero
-        label="NST / NON STANDARD TEAM"
-        title="Independent minds. Shared ambition."
-        text="We’re a team of four bringing different perspectives to one table. Designers, developers, and storytellers working together around the same brief."
+        label="Non Standard Team"
+        title="Our studio"
+        text="Four people working together across design, development, motion and writing. Based online, working worldwide."
       />
       <section className="studio-editorial-feature wrap">
         <div>

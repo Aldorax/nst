@@ -10,9 +10,9 @@ export default function ProcessPage() {
   return (
     <main id="main" className="inner-page">
       <PageHero
-        label="A PLAN, NOT A BLACK BOX"
-        title="A shared direction. A clear way forward."
-        text="We agree the scope, create the direction, and review the work together. You know what’s happening and where your input matters."
+        label="Working together"
+        title="Our process"
+        text="See how we plan, design and deliver a project, and where your feedback shapes the work."
       />
       <TimelineSection />
       <section className="editorial-split wrap">

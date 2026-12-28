@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ContactButton } from "./ui";
 
 const links = [
+  { label: "Home", target: "" },
   { label: "Work", target: "work" },
   { label: "Services", target: "services" },
   { label: "Studio", target: "studio" },
@@ -74,13 +75,11 @@ export function ThemeToggle() {
 function MobileMenu() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const active = usePathname().split("/")[1] || "main";
+  const active = usePathname().split("/")[1];
   const menuLinks = [
-    { label: "Home", target: "main" },
-    { label: "Work", target: "work" },
-    { label: "Services", target: "services" },
-    { label: "Studio", target: "studio" },
-    { label: "Pricing", target: "pricing" },
+    ...links,
+    { label: "Process", target: "process" },
+    { label: "Contact", target: "contact" },
   ];
   return (
     <div className="mobile-menu">
@@ -145,7 +144,7 @@ function MobileMenu() {
           {menuLinks.map((link, i) => (
             <TransitionLink
               key={link.target}
-              href={link.target === "main" ? "/" : `/${link.target}`}
+              href={`/${link.target}`}
               aria-current={active === link.target ? "location" : undefined}
               onClick={() => dialog.current?.close()}
             >
@@ -153,14 +152,6 @@ function MobileMenu() {
               <span className="menu-number">0{i + 1}</span>
             </TransitionLink>
           ))}
-          <TransitionLink
-            href="/contact"
-            className="menu-contact"
-            onClick={() => dialog.current?.close()}
-          >
-            <span className="menu-link-label">Contact</span>
-            <span className="menu-number">06</span>
-          </TransitionLink>
         </nav>
         <div className="menu-footer">
           <a href="mailto:legadax@outlook.com">legadax@outlook.com</a>
@@ -173,39 +164,7 @@ function MobileMenu() {
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header
-      className="header-shell editorial-header"
-      data-home={pathname === "/"}
-    >
-      <TransitionLink className="holiday-announcement" href="/#holiday">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          aria-hidden="true"
-        >
-          <path d="M4 12V21H20V12M2 8H22V12H2ZM12 8V21M12 8C12-1 3 2 6 6Q7 8 12 8C12-1 21 2 18 6Q17 8 12 8Z" />
-        </svg>
-        <strong>Holiday sale</strong>
-        <span>
-          Landing page<span> with a contact form &amp; map</span> from{" "}
-          <b>$200</b>
-        </span>
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          aria-hidden="true"
-        >
-          <path d="M3 13 13 3M4 3H13V12" />
-        </svg>
-      </TransitionLink>
+    <header className="header-shell editorial-header">
       <div className="site-header wrap">
         <TransitionLink className="wordmark" href="/" aria-label="NST home">
           <BrandLogo />
@@ -215,7 +174,7 @@ export function SiteHeader() {
             <TransitionLink
               key={link.target}
               aria-current={
-                pathname.startsWith(`/${link.target}`) ? "page" : undefined
+                pathname.split("/")[1] === link.target ? "page" : undefined
               }
               href={`/${link.target}`}
             >

@@ -11,23 +11,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
 import "./creative-direction.css";
-const italic = localFont({
-  src: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
-  variable: "--font-italic",
-  weight: "400",
-  style: "italic",
-  display: "swap",
-});
-const display = localFont({
-  src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
-  variable: "--font-display",
-  weight: "100 900",
-  display: "swap",
-});
 const sans = localFont({
-  src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-body",
-  weight: "300 700",
+  weight: "100 900",
   display: "swap",
 });
 const mono = localFont({
@@ -72,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${italic.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       data-theme="light"
       suppressHydrationWarning
     >

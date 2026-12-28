@@ -1,3 +1,4 @@
+import { projects } from "../content";
 import { PageHero, ClosingNote } from "../shared";
 import { WorkGallery } from "../gallery";
 import { pageMetadata } from "../meta";
@@ -10,9 +11,9 @@ export default function WorkPage() {
   return (
     <main id="main" className="inner-page">
       <PageHero
-        label="OUR CREATIVE RANGE"
-        title="Different ideas. Distinctive execution."
-        text="Live websites. Product interfaces. Fresh perspectives on familiar experiences. Take a closer look at the work."
+        label={`Portfolio / ${projects.length} projects`}
+        title="Selected work"
+        text="Explore our websites, mobile products, interfaces and editorial projects."
       />
       <WorkGallery />
       <ClosingNote title="Make your project the next conversation." />

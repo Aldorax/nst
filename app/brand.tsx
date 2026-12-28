@@ -12,7 +12,9 @@ export function BrandLogo() {
         unoptimized
       />
       <span className="brand-word">
-        nst<span aria-hidden="true">✳</span>
+        Non Standard
+        <br />
+        Team
       </span>
     </>
   );

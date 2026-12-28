@@ -1,57 +1,3 @@
-import Image from "next/image";
-
-export const directions = [
-  {
-    name: "Branding",
-    phrase: "by design.",
-    slug: "branding",
-    image: "exposure",
-    color: "#c3f85c",
-  },
-  {
-    name: "Development",
-    phrase: "in code.",
-    slug: "development",
-    image: "frequency",
-    color: "#a8caff",
-  },
-  {
-    name: "UI/UX",
-    phrase: "in detail.",
-    slug: "ui-ux",
-    image: "object",
-    color: "#d8b8ff",
-  },
-  {
-    name: "Motion",
-    phrase: "in motion.",
-    slug: "motion",
-    image: "velocity",
-    color: "#ff9a72",
-  },
-  {
-    name: "Writing",
-    phrase: "in words.",
-    slug: "writing",
-    image: "imprint",
-    color: "#ffaccb",
-  },
-] as const;
-
-export function DisciplineImage({
-  slug,
-}: {
-  slug: (typeof directions)[number]["slug"];
-}) {
-  const scene = directions.find((direction) => direction.slug === slug)!;
-  return (
-    <div className="discipline-image" data-service={slug} aria-hidden="true">
-      <Image src={`/images/${scene.image}.webp`} fill unoptimized alt="" />
-      <DisciplineMark slug={slug} />
-    </div>
-  );
-}
-
 export function DisciplineMark({ slug }: { slug: string }) {
   return (
     <svg
@@ -103,26 +49,6 @@ export function DisciplineMark({ slug }: { slug: string }) {
           <circle cx="16" cy="16" r="2.5" />
         </>
       )}
-    </svg>
-  );
-}
-
-export function WireGlobe() {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      className="wire-globe"
-      width="23"
-      height="23"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.45"
-      aria-hidden="true"
-    >
-      <circle r="14" cx="16" cy="16" />
-      <path d="M2 16h28M5 8Q16 13 27 8M5 24Q16 19 27 24" />
-      <ellipse cx="16" cy="16" rx="7.2" ry="14" />
-      <ellipse cx="16" cy="16" rx="7.2" ry="14" />
     </svg>
   );
 }

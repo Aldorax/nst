@@ -6,10 +6,10 @@ import { CreativeHero } from "./creative-hero";
 import { SpecialtyExplorer } from "./specialty-explorer";
 import { QuickEnquiry } from "./quick-enquiry";
 import { ArrowIcon } from "./icons";
-import { OrbitSketch } from "./studio-marks";
+import { PortfolioScene } from "./portfolio";
 import { StudioIllustration } from "./studio-illustration";
 
-export function HolidayOffer({ home = false }: { home?: boolean }) {
+export function HolidayOffer() {
   return (
     <section
       className="holiday-offer"
@@ -22,11 +22,11 @@ export function HolidayOffer({ home = false }: { home?: boolean }) {
           <h2 id="holiday-title">
             One page.
             <br />
-            <em>All the essentials.</em>
+            All the essentials.
           </h2>
           <TransitionLink
             className="editorial-button is-dark"
-            href={home ? "#contact" : "/contact?offer=holiday"}
+            href="/contact?offer=holiday"
           >
             Get the offer <ArrowIcon />
           </TransitionLink>
@@ -54,46 +54,32 @@ export function HolidayOffer({ home = false }: { home?: boolean }) {
 function StudioStory() {
   return (
     <section className="studio-story wrap" id="about">
-      <div className="story-figure">
-        <div className="story-image">
-          <Image
-            src="/images/drift.webp"
-            alt=""
-            fill
-            sizes="(max-width:650px) 75vw, 38vw"
-          />
-        </div>
-        <OrbitSketch />
-      </div>
-      <div className="story-copy">
-        <span className="editorial-label">Non Standard Team</span>
-        <h2>
-          Four people.
-          <br />A different <em>point of view.</em>
-        </h2>
-        <p>
-          We’re a team of four designers, developers and writers. You work
-          directly with the people sketching your identity, building your
-          product and finding the words to tell its story.
-        </p>
+      <div className="story-index">
+        <span className="editorial-label">About the studio</span>
         <TransitionLink href="/studio" className="editorial-text-link">
-          Meet the studio <ArrowIcon />
+          Meet the team <ArrowIcon />
         </TransitionLink>
       </div>
+      <h2>
+        Non Standard Team is a four-person studio for design, development,
+        motion and writing.{" "}
+        <span>
+          You work directly with the people shaping your brand and building your
+          product.
+        </span>
+      </h2>
     </section>
   );
 }
 
 function SelectedWork() {
-  const selected = ["vaultx", "kandela", "pay4me", "auvra"].map((slug) =>
+  const selected = ["web3-wallet", "kandela", "pay4me", "auvra"].map((slug) =>
     projects.find((p) => p.slug === slug)!,
   );
   return (
     <section className="editorial-selected wrap" id="selected-work">
       <div className="editorial-section-heading">
-        <h2>
-          Selected <em>work.</em>
-        </h2>
+        <h2>Selected work</h2>
         <TransitionLink href="/work" className="editorial-text-link">
           All {projects.length} projects <ArrowIcon />
         </TransitionLink>
@@ -107,12 +93,7 @@ function SelectedWork() {
             aria-label={`Explore ${p.title}`}
           >
             <div className={`editorial-project-art art-${p.slug}`}>
-              <Image
-                src={p.images[0].src}
-                alt={p.images[0].caption}
-                fill
-                sizes="(max-width: 650px) 95vw, 45vw"
-              />
+              <PortfolioScene project={p.slug} />
             </div>
             <div className="editorial-project-caption">
               <h3>{p.title}</h3>
@@ -135,7 +116,7 @@ function MotionLab() {
           <h2>
             Play with
             <br />
-            <em>form.</em>
+            form.
           </h2>
           <p>
             Turn liquid chrome into a field of characters. Move your pointer
@@ -159,9 +140,7 @@ function Approach() {
     <section className="editorial-approach wrap">
       <div className="approach-copy">
         <span className="editorial-label">Our process</span>
-        <h2>
-          Inside the <em>studio.</em>
-        </h2>
+        <h2>Inside the studio</h2>
         <p>
           We start with a conversation about your audience. Then we sketch,
           write and build working prototypes so you can try out the ideas before
@@ -205,7 +184,7 @@ export function EditorialHome() {
       <SelectedWork />
       <MotionLab />
       <SpecialtyExplorer />
-      <HolidayOffer home />
+      <HolidayOffer />
       <Approach />
       <section className="editorial-contact wrap" id="contact">
         <div>
@@ -213,7 +192,7 @@ export function EditorialHome() {
           <h2>
             Let’s make
             <br />
-            <em>something.</em>
+            something.
           </h2>
           <a
             href="mailto:legadax@outlook.com"
@@ -225,7 +204,7 @@ export function EditorialHome() {
             Online studio / Working worldwide
           </span>
         </div>
-        <QuickEnquiry offer />
+        <QuickEnquiry />
       </section>
     </>
   );

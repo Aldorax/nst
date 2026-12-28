@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { services } from "../../content";
 import { PageHero, ClosingNote } from "../../shared";
 import { PortfolioScene } from "../../portfolio";
-import { DisciplineImage } from "../../studio-marks";
+
 import { TransitionLink } from "../../transitions";
 import { pageMetadata } from "../../meta";
 export function generateStaticParams() {
@@ -29,16 +29,12 @@ async function ServiceContent({
   return (
     <main id="main" className="inner-page">
       <PageHero
-        label={`${item.name.toUpperCase()} / FROM $2,000`}
-        title={item.short}
+        label="Services / From $2,000"
+        title={item.name}
         text={item.intro}
       />
       <div className="case-art wrap">
-        {item.slug === "motion" ? (
-          <DisciplineImage slug={item.slug} />
-        ) : (
-          <PortfolioScene project={item.visual} />
-        )}
+        <PortfolioScene project={item.visual} />
       </div>
       <section className="editorial-split wrap">
         <div>

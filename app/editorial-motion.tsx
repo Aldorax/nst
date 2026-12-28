@@ -24,51 +24,27 @@ export function EditorialMotion({ children }: { children: ReactNode }) {
         scrub: 0.45,
       });
 
-      gsap.to(".kinetic-images", {
-        yPercent: 12,
-        scale: 1.06,
+      gsap.to(".landscape-art", {
+        yPercent: 9,
+        scale: 1.045,
         ease: "none",
-        scrollTrigger: scroll(".kinetic-hero", "top top"),
+        scrollTrigger: scroll(".studio-landscape", "top top"),
       });
 
-      for (const frame of [".story-image", ".proof-image"]) {
-        gsap.fromTo(
-          frame + " img",
-          { yPercent: -5, scale: 1.13 },
-          {
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: scroll(frame),
-          },
-        );
-      }
       gsap.fromTo(
-        ".story-image",
-        { clipPath: "inset(7% 8% 7% 8% round 35%)" },
+        ".studio-story h2 span",
+        { opacity: 0.42 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 0%)",
-          ease: "power1.out",
-          scrollTrigger: scroll(".story-figure", "top 93%", "center 56%"),
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: scroll(".studio-story", "top 82%", "center 45%"),
         },
       );
+
       gsap.fromTo(
-        ".orbit-sketch",
-        { rotation: -45 },
-        {
-          rotation: 100,
-          ease: "none",
-          scrollTrigger: scroll(".story-figure"),
-        },
-      );
-      gsap.fromTo(
-        ".orbit-sketch ellipse",
-        { strokeDashoffset: 1 },
-        {
-          strokeDashoffset: 0,
-          stagger: 0.017,
-          ease: "none",
-          scrollTrigger: scroll(".story-figure", "top 84%", "center 45%"),
-        },
+        ".proof-image img",
+        { yPercent: -5, scale: 1.13 },
+        { yPercent: 5, ease: "none", scrollTrigger: scroll(".proof-image") },
       );
 
       gsap.utils
@@ -94,10 +70,10 @@ export function EditorialMotion({ children }: { children: ReactNode }) {
         ".editorial-lab",
         {
           clipPath: "inset(0% 4% round 32px)",
-          backgroundColor: "#263b38",
+          backgroundColor: "#30332d",
         },
         {
-          clipPath: "inset(0% 0% round 0px)",
+          clipPath: "inset(0% 0% round 24px)",
           backgroundColor: "#11120f",
           ease: "power1.out",
           scrollTrigger: scroll(".editorial-lab", "top bottom", "top 30%"),

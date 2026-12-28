@@ -13,9 +13,9 @@ export default function PricingPage() {
   return (
     <main id="main" className="inner-page">
       <PageHero
-        label="CLEAR SCOPE. CLEAR INVESTMENT."
-        title="Ambitious work. Sensible scope."
-        text="Our holiday landing-page package starts at $200. Custom service engagements start at $2,000. The brief, deliverables, and complexity set the investment. We agree the scope and quote before the work begins."
+        label="Project budgets / USD"
+        title="Pricing"
+        text="Holiday landing pages start at $200. Custom projects start at $2,000. We agree on deliverables and price before we begin."
       />
       <HolidayOffer />
       <section className="pricing-page-grid wrap">
@@ -30,7 +30,6 @@ export default function PricingPage() {
             Startup engagements are capped at $50,000. Funded companies can
             scope larger, more connected engagements with no fixed upper limit.
           </p>
-          <p className="small-code">ALL PRICES IN USD / SCOPED INDIVIDUALLY</p>
         </div>
         <PricingSelector />
       </section>

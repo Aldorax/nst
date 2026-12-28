@@ -103,7 +103,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .case-hero { padding-top: 30px; }
 .project-source { background: var(--foreground); color: var(--background); }
 .project-overview > p { font-family: var(--font-body), sans-serif; }
-.motion-capability { background: var(--electric); }
 
 @media (max-width: 900px) {
   .lab-grid { grid-template-columns: 1fr 1fr; gap: 15px; }

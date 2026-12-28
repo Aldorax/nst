@@ -53,14 +53,10 @@ export function PageHero({
   title: string;
   text: string;
 }) {
-  const split = title.lastIndexOf(" ") + 1;
   return (
     <header className="page-hero wrap">
       <span className="eyebrow">{label}</span>
-      <h1>
-        {title.slice(0, split)}
-        <em>{title.slice(split)}</em>
-      </h1>
+      <h1>{title}</h1>
       <p>{text}</p>
     </header>
   );

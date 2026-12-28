@@ -1,7 +1,7 @@
 import { services } from "../content";
 import { PageHero, ClosingNote } from "../shared";
 import { TransitionLink } from "../transitions";
-import { DisciplineImage } from "../studio-marks";
+import { PortfolioScene } from "../portfolio";
 import { pageMetadata } from "../meta";
 export const metadata = pageMetadata(
   "Services",
@@ -12,9 +12,9 @@ export default function ServicesPage() {
   return (
     <main id="main" className="inner-page">
       <PageHero
-        label="FIVE DISCIPLINES. ONE CONNECTED TEAM."
-        title="From the first impression to the final detail."
-        text="Come to us for one discipline or bring the whole ambition. We connect design, technology, motion, and language around what your business needs."
+        label="Five disciplines"
+        title="Services"
+        text="Bring a single brief or combine services. We shape the team around what your project needs."
       />
       <section className="service-directory wrap">
         {services.map((service, i) => (
@@ -40,7 +40,7 @@ export default function ServicesPage() {
               className="service-directory-art"
               aria-label={`Explore ${service.name}`}
             >
-              <DisciplineImage slug={service.slug} />
+              <PortfolioScene project={service.visual} />
             </TransitionLink>
           </article>
         ))}
