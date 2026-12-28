@@ -365,145 +365,6 @@ h2 em {
   color: var(--muted);
   margin: 29px 0 26px;
 }
-.sculpture {
-  position: relative;
-  min-width: 0;
-  width: 100%;
-}
-.sculpture-stage {
-  position: relative;
-  height: 520px;
-  isolation: isolate;
-}
-.sculpture-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.sculpture[data-renderer="webgl"] .sculpture-canvas {
-  opacity: 1;
-}
-.sculpture-orbit {
-  position: absolute;
-  inset: 12% 6%;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transform: rotate(-20deg) scaleY(0.88);
-  opacity: 0.45;
-}
-.sculpture-orbit::after {
-  content: "";
-  position: absolute;
-  inset: 20px;
-  border: 1px dashed var(--line);
-  border-radius: 50%;
-}
-.sculpture-fallback {
-  position: absolute;
-  inset: 18% 13%;
-  border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
-  background: linear-gradient(
-    145deg,
-    #f1f7e6 2%,
-    #939e85 18%,
-    #19251a 33%,
-    #d8ecc1 43%,
-    #272c26 48%,
-    #a0b484 58%,
-    #ecfbd2 64%,
-    #182111 80%,
-    #c4d1b9
-  );
-  box-shadow:
-    inset -15px -20px 30px #17211166,
-    0 20px 40px #0002;
-  transform: rotate(-18deg);
-}
-.sculpture[data-form="1"] .sculpture-fallback {
-  border-radius: 50%;
-  mask-image: radial-gradient(circle, transparent 31%, #000 33%);
-}
-.sculpture[data-form="2"] .sculpture-fallback {
-  border-radius: 35% 65% 35% 65% / 65% 35% 65% 35%;
-}
-.sculpture[data-renderer="webgl"] .sculpture-fallback {
-  visibility: hidden;
-}
-.sculpture-coordinate {
-  position: absolute;
-  top: 27px;
-  right: 0;
-  font:
-    9px var(--font-code),
-    monospace;
-  color: var(--muted);
-}
-.sculpture-note {
-  position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font:
-    9px var(--font-code),
-    monospace;
-  color: var(--muted);
-}
-.sculpture-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 3px;
-}
-.sculpture-controls > div {
-  display: flex;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  padding: 4px;
-}
-.sculpture-controls > div button {
-  min-height: 44px;
-  border-radius: 24px;
-  padding: 0 14px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 11px;
-  color: var(--muted);
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.sculpture-controls button[aria-pressed="true"] {
-  background: var(--foreground);
-  color: var(--background);
-}
-.sculpture-controls > div button span {
-  font:
-    8px var(--font-code),
-    monospace;
-  opacity: 0.55;
-}
-.sculpture-pause {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.sculpture-pause:disabled {
-  opacity: 0.4;
-}
-.sculpture-pause svg {
-  width: 16px;
-  height: 16px;
-}
 .hero-bottom {
   display: flex;
   align-items: center;
@@ -1585,35 +1446,7 @@ summary::-webkit-details-marker {
     margin-bottom: 24px;
   }
 }
-@media (max-width: 899px) {
-  .sculpture-stage {
-    height: 430px;
-  }
-}
 @media (max-width: 760px) {
-  .sculpture-stage {
-    height: 360px;
-  }
-  .sculpture {
-    margin-top: 12px;
-  }
-  .sculpture-coordinate {
-    top: 12px;
-    font-size: 8px;
-    right: 10px;
-  }
-  .sculpture-note {
-    font-size: 8px;
-  }
-  .sculpture-controls > div button {
-    min-height: 44px;
-    padding: 0 12px;
-    font-size: 10px;
-  }
-  .sculpture-controls {
-    gap: 8px;
-    margin-bottom: 25px;
-  }
   .craft-mark {
     width: 75px;
     height: 75px;
@@ -1716,9 +1549,6 @@ summary::-webkit-details-marker {
     transition: none !important;
   }
   .scroll-meter {
-    display: none;
-  }
-  .sculpture-pause {
     display: none;
   }
 }
@@ -2750,45 +2580,6 @@ main > .pricing-section {
   letter-spacing: 0;
   color: currentColor;
 }
-.sculpture-ascii {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.65s;
-}
-.sculpture-ascii .ascii-form {
-  font-size: clamp(5px, 0.95vw, 13px);
-}
-.sculpture[data-display="ascii"] .sculpture-ascii {
-  opacity: 1;
-}
-.sculpture[data-display="ascii"] .sculpture-canvas,
-.sculpture[data-display="ascii"] .sculpture-fallback,
-.sculpture[data-display="ascii"] .sculpture-orbit {
-  opacity: 0;
-}
-.sculpture-canvas {
-  transition: opacity 0.65s;
-}
-.render-controls {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin: 4px 0 14px;
-}
-.render-controls button {
-  font: 9px var(--font-code);
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-.render-controls button[aria-pressed="true"] {
-  color: var(--background);
-  background: var(--foreground);
-}
 .studio-intro {
   position: fixed;
   inset: 0;
@@ -2911,9 +2702,6 @@ main > .pricing-section {
   .discipline-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sculpture-ascii .ascii-form {
-    font-size: clamp(5px, 1.6vw, 9px);
-  }
   .studio-intro {
     padding: 24px;
   }
@@ -2928,10 +2716,6 @@ main > .pricing-section {
 @media (prefers-reduced-motion: reduce) {
   .studio-intro {
     display: none;
-  }
-  .sculpture-canvas,
-  .sculpture-ascii {
-    transition: none;
   }
 }
 .services-section,

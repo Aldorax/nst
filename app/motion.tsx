@@ -126,13 +126,6 @@ export function MotionExperience({ children }: { children: ReactNode }) {
             delay: 0.55,
           },
         );
-        gsap.from(".sculpture", {
-          y: 30,
-          opacity: 0,
-          duration: 1.2,
-          ease: "power3.out",
-          delay: 0.2,
-        });
         // Each scene responds to scroll in its own way, without pinning the page.
         gsap.utils
           .toArray<HTMLElement>(".project-visual")

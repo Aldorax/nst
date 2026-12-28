@@ -66,20 +66,6 @@ export function EditorialMotion({ children }: { children: ReactNode }) {
           );
         });
 
-      gsap.fromTo(
-        ".editorial-lab",
-        {
-          clipPath: "inset(0% 4% round 32px)",
-          backgroundColor: "#30332d",
-        },
-        {
-          clipPath: "inset(0% 0% round 24px)",
-          backgroundColor: "#11120f",
-          ease: "power1.out",
-          scrollTrigger: scroll(".editorial-lab", "top bottom", "top 30%"),
-        },
-      );
-
       gsap
         .timeline({
           defaults: { ease: "power1.out" },

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { projects } from "./content";
 import { TransitionLink } from "./transitions";
-import { Sculpture } from "./sculpture";
 import { CreativeHero } from "./creative-hero";
 import { SpecialtyExplorer } from "./specialty-explorer";
 import { QuickEnquiry } from "./quick-enquiry";
@@ -107,34 +106,6 @@ function SelectedWork() {
   );
 }
 
-function MotionLab() {
-  return (
-    <section className="editorial-lab">
-      <div className="lab-grid wrap">
-        <div>
-          <span className="editorial-label">Studio experiments</span>
-          <h2>
-            Play with
-            <br />
-            form.
-          </h2>
-          <p>
-            Turn liquid chrome into a field of characters. Move your pointer
-            across the sculpture or try another shape.
-          </p>
-          <TransitionLink
-            href="/services/motion"
-            className="editorial-text-link"
-          >
-            Motion &amp; video <ArrowIcon />
-          </TransitionLink>
-        </div>
-        <Sculpture />
-      </div>
-    </section>
-  );
-}
-
 function Approach() {
   return (
     <section className="editorial-approach wrap">
@@ -182,7 +153,6 @@ export function EditorialHome() {
       <CreativeHero />
       <StudioStory />
       <SelectedWork />
-      <MotionLab />
       <SpecialtyExplorer />
       <HolidayOffer />
       <Approach />

@@ -20,7 +20,43 @@
 }
 html { scroll-padding-top: 0; }
 body { background: var(--background); letter-spacing: -.019em; }
-.site-frame { position: relative; max-width: 2100px; }
+.site-frame { position: relative; isolation: isolate; max-width: 2100px; }
+.inner-page:not(.editorial-contact-page) { background: transparent; }
+.editorial-contact { background: var(--background); }
+.sculpture-backdrop {
+  position: fixed;
+  inset: 0;
+  max-width: 2100px;
+  margin-inline: auto;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+  opacity: .16;
+}
+.sculpture-form {
+  position: absolute;
+  width: min(43%, 82vh);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+}
+.sculpture-form canvas, .sculpture-form .orbit-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--foreground);
+}
+.sculpture-form canvas[data-ready] + .orbit-sketch { display: none; }
+@media (max-width: 760px) {
+  .sculpture-backdrop { opacity: .1; }
+  .sculpture-form { width: min(88%, 420px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-backdrop { display: none; }
+}
 .wrap { width: calc(100% - 2 * var(--gutter)); max-width: none; }
 .header-placeholder { height: var(--header-size); }
 .editorial-header .site-header {
@@ -311,7 +347,7 @@ body { background: var(--background); letter-spacing: -.019em; }
 .proof-image img { object-fit: cover; }
 .orbit-sketch { width: 53%; position: absolute; bottom: 6%; right: -4%; color: white; }
 .orbit-sketch ellipse { stroke-dasharray: 1; }
-.approach-copy p, .lab-grid p, .specialty-panel p {
+.approach-copy p, .specialty-panel p {
   font-size: clamp(16px, 1.3vw, 23px);
   line-height: 1.55;
   letter-spacing: -.02em;
@@ -319,7 +355,7 @@ body { background: var(--background); letter-spacing: -.019em; }
   margin-block: clamp(22px,2.5vw,50px);
 }
 .approach-copy p, .specialty-panel p { color: var(--muted); }
-.editorial-selected { padding-block: clamp(36px, 4.2vw, 80px) var(--section-space); border-top: 1px solid var(--line); }
+.editorial-selected, .specialty-explorer { padding-block: clamp(36px, 4.2vw, 80px) var(--section-space); border-top: 1px solid var(--line); }
 .editorial-section-heading { display: flex; justify-content: space-between; gap: 22px; align-items: center; margin-bottom: clamp(36px,4.2vw,78px); }
 .editorial-project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(38px,5vw,90px) 2vw; align-items: start; }
 .editorial-project-art { aspect-ratio: 4/3; }
@@ -330,14 +366,6 @@ body { background: var(--background); letter-spacing: -.019em; }
 .editorial-project-caption span { color: var(--muted); font-size: clamp(12px,1vw,16px); }
 .editorial-project-caption .arrow-icon { margin-left: auto; flex: none; width: 24px; height: 24px; transition: transform .4s var(--ease-out); }
 .editorial-project:hover .arrow-icon { transform: translate(3px,-3px); }
-.editorial-lab { padding: 0; margin-inline: var(--frame); border-radius: var(--radius); }
-.lab-grid { padding-block: clamp(65px,7vw,120px); grid-template-columns: .9fr 1.1fr; }
-.lab-grid h2 { font-size: clamp(64px,8.5vw,148px); }
-.lab-grid .editorial-label::before { color: var(--lime); }
-.lab-grid .sculpture { background: transparent; --muted: #b5b6ad; }
-.lab-grid .render-controls button { font-size: 12px; min-height: 40px; }
-.lab-grid .sculpture :is(.sculpture-coordinate, .sculpture-note) { font-size: 10px; }
-.specialty-explorer { padding-block: var(--section-space); }
 .specialty-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; }
 .specialty-content { min-width: 0; }
 .specialty-tabs > button {
@@ -415,7 +443,7 @@ body { background: var(--background); letter-spacing: -.019em; }
   .specialty-tabs > button { font-size: 21px; }
 }
 @media (max-width: 650px) {
-  .studio-story, .editorial-approach, .editorial-project-grid, .specialty-layout, .holiday-grid, .lab-grid, .editorial-contact {
+  .studio-story, .editorial-approach, .editorial-project-grid, .specialty-layout, .holiday-grid, .editorial-contact {
     grid-template-columns: minmax(0,1fr);
     gap: 36px;
   }
@@ -427,8 +455,6 @@ body { background: var(--background); letter-spacing: -.019em; }
   .studio-story h2 { font-size: clamp(26px, 7vw, 38px); }
   .editorial-section-heading { align-items: start; flex-direction: column; gap: 20px; }
   .editorial-text-link { font-size: 14px; gap: 13px; }
-  .lab-grid h2 { font-size: 17vw; }
-  .lab-grid .sculpture { margin: 0; padding-inline: 0; height: min(120vw,470px); }
   .specialty-visual { min-height: 0; aspect-ratio: 1.22; border-radius: 13px; }
   .specialty-tabs > button { font-size: clamp(20px,5.7vw,30px); gap: 12px; }
   .holiday-price, .holiday-grid .studio-illustration { grid-area: auto; }
