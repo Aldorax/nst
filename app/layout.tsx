@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { SiteHeader } from "./navigation";
 import { SiteFooter } from "./shared";
 import { StudioIntro } from "./intro";
-import { ScrollSculpture } from "./sculpture";
 import { PageTransition, PageEntrance } from "./transitions";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl, siteDescription } from "./site";
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <StudioIntro />
         <div className="site-frame">
-          <ScrollSculpture />
           <Suspense fallback={<div className="header-placeholder" />}>
             <SiteHeader />
           </Suspense>

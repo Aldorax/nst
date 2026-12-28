@@ -20,43 +20,7 @@
 }
 html { scroll-padding-top: 0; }
 body { background: var(--background); letter-spacing: -.019em; }
-.site-frame { position: relative; isolation: isolate; max-width: 2100px; }
-.inner-page:not(.editorial-contact-page) { background: transparent; }
-.editorial-contact { background: var(--background); }
-.sculpture-backdrop {
-  position: fixed;
-  inset: 0;
-  max-width: 2100px;
-  margin-inline: auto;
-  overflow: clip;
-  pointer-events: none;
-  user-select: none;
-  z-index: -1;
-  opacity: .16;
-}
-.sculpture-form {
-  position: absolute;
-  width: min(43%, 82vh);
-  aspect-ratio: 1;
-  left: 50%;
-  top: 50%;
-  opacity: 0;
-}
-.sculpture-form canvas, .sculpture-form .orbit-sketch {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--foreground);
-}
-.sculpture-form canvas[data-ready] + .orbit-sketch { display: none; }
-@media (max-width: 760px) {
-  .sculpture-backdrop { opacity: .1; }
-  .sculpture-form { width: min(88%, 420px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sculpture-backdrop { display: none; }
-}
+.site-frame { position: relative; max-width: 2100px; }
 .wrap { width: calc(100% - 2 * var(--gutter)); max-width: none; }
 .header-placeholder { height: var(--header-size); }
 .editorial-header .site-header {
